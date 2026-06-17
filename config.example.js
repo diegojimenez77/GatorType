@@ -1,5 +1,5 @@
-// Template for local runtime config.
-// 1. Copy this file to `config.js` (which is gitignored).
+// Template for runtime config.
+// 1. Copy this file to `config.js`.
 // 2. Replace the placeholder values with your own project keys.
 //
 // These are PUBLIC client keys (Clerk publishable key + Supabase anon key).

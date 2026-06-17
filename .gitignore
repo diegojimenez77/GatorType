@@ -1,6 +1,4 @@
-# ---- Secrets / local config (DO NOT COMMIT KEYS) ----
-# Browser config consumed by the app at runtime
-config.js
+# ---- Local env (server-side / tooling only) ----
 # Env files (for any future build tooling / server use)
 .env
 .env.local
