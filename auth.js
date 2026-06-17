@@ -43,8 +43,8 @@ let supabaseClient = null;
 // deprecated (April 2025) JWT-template approach that shared the project's JWT
 // secret and set a single, never-refreshed Authorization header.
 function initSupabase() {
-    if (SUPABASE_URL.includes('YOUR_SUPABASE') || SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')) {
-        console.warn("Supabase keys are missing. Please configure auth.js.");
+    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || SUPABASE_URL.includes('YOUR_SUPABASE') || SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')) {
+        console.warn("Supabase keys are missing. Please configure config.js.");
         return;
     }
     supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
@@ -77,8 +77,9 @@ script.src = `https://${frontendApi}/npm/@clerk/clerk-js@${CLERK_JS_VERSION}/dis
 script.crossOrigin = 'anonymous';
 
 script.addEventListener('load', async function () {
-    if (CLERK_PUBLISHABLE_KEY.includes('YOUR_CLERK')) {
-        console.warn("Clerk Publishable Key is missing. Please configure auth.js.");
+    if (!CLERK_PUBLISHABLE_KEY || CLERK_PUBLISHABLE_KEY.includes('YOUR_CLERK')) {
+        console.warn("Clerk Publishable Key is missing. Please configure config.js.");
+        showAuthNotice("Sign-in is not configured. Missing Clerk publishable key.");
         return;
     }
 
