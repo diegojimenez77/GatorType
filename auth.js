@@ -37,7 +37,7 @@ const CLERK_JS_VERSION = '6.17.0';
 
 let supabaseClient = null;
 
-// GitHub Pages serves project sites from /RepoName/. Clerk needs absolute app paths.
+// GitHub Pages serves project sites from /RepoName/. Clerk needs absolute app URLs.
 function getAppBasePath() {
     const segments = window.location.pathname.split('/').filter(Boolean);
     if (segments.length === 0) return '';
@@ -48,7 +48,19 @@ function getAppBasePath() {
 function appUrl(relativePath) {
     const base = getAppBasePath();
     const path = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
-    return `${base}${path}` || '/';
+    const pathname = `${base}${path}` || '/';
+    if (window.location.origin && window.location.origin !== 'null') {
+        return new URL(pathname, window.location.origin).href;
+    }
+    return pathname;
+}
+
+function isGitHubPages() {
+    return window.location.hostname.endsWith('github.io');
+}
+
+function clerkSetupHelp() {
+    return 'Clerk must allow this site. In Clerk Dashboard copy your sk_test_ secret key, then run: .\\scripts\\configure-clerk-github-pages.ps1';
 }
 
 const SIGN_IN_URL = appUrl('login.html');
@@ -141,17 +153,30 @@ script.addEventListener('load', async function () {
             const signUpDiv = document.getElementById('sign-up');
 
             if (signInDiv) {
-                window.Clerk.mountSignIn(signInDiv, {
-                    signUpUrl: SIGN_UP_URL,
-                    fallbackRedirectUrl: HOME_URL,
-                    forceRedirectUrl: HOME_URL,
-                });
+                if (isGitHubPages()) {
+                    // Dev instances on github.io need hosted sign-in + URL session sync configured once.
+                    window.Clerk.redirectToSignIn({
+                        signInFallbackRedirectUrl: HOME_URL,
+                        signUpFallbackRedirectUrl: HOME_URL,
+                    });
+                } else {
+                    window.Clerk.mountSignIn(signInDiv, {
+                        signUpUrl: SIGN_UP_URL,
+                        fallbackRedirectUrl: HOME_URL,
+                    });
+                }
             } else if (signUpDiv) {
-                window.Clerk.mountSignUp(signUpDiv, {
-                    signInUrl: SIGN_IN_URL,
-                    fallbackRedirectUrl: HOME_URL,
-                    forceRedirectUrl: HOME_URL,
-                });
+                if (isGitHubPages()) {
+                    window.Clerk.redirectToSignUp({
+                        signInFallbackRedirectUrl: HOME_URL,
+                        signUpFallbackRedirectUrl: HOME_URL,
+                    });
+                } else {
+                    window.Clerk.mountSignUp(signUpDiv, {
+                        signInUrl: SIGN_IN_URL,
+                        fallbackRedirectUrl: HOME_URL,
+                    });
+                }
             } else if (loginBtn) {
                 loginBtn.addEventListener('click', () => {
                     window.location.href = SIGN_IN_URL;
@@ -163,7 +188,12 @@ script.addEventListener('load', async function () {
         window.isClerkLoaded = true;
     } catch (err) {
         console.error("Error loading Clerk:", err);
-        showAuthNotice("Sign-in is unavailable right now. Please try again later.");
+        const clerkMsg = err?.errors?.[0]?.long_message || err?.message || '';
+        if (clerkMsg.includes('dev_browser') || clerkMsg.includes('Browser unauthenticated')) {
+            showAuthNotice(clerkSetupHelp());
+        } else {
+            showAuthNotice("Sign-in is unavailable right now. Please try again later.");
+        }
     }
 });
 
