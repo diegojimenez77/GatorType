@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatorType | AI Coach</title>
+    <meta name="description" content="An AI coach that analyzes your typing strengths and weaknesses and recommends targeted exercises.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="app">
+        <header>
+            <a href="index.html" class="logo back-link">
+                <span class="logo-img" role="img" aria-label="GatorType logo"></span>
+                <h1>GatorType</h1>
+            </a>
+            <nav>
+                <a href="index.html" class="icon-btn" aria-label="Practice" title="Practice"><i class="fa-solid fa-keyboard"></i></a>
+                <a href="learn.html" class="icon-btn" aria-label="Learn" title="Learn"><i class="fa-solid fa-graduation-cap"></i></a>
+                <a href="coach.html" class="icon-btn active" aria-label="AI Coach" title="AI Coach"><i class="fa-solid fa-brain"></i></a>
+                <a href="games.html" class="icon-btn" aria-label="Games" title="Typing Games"><i class="fa-solid fa-gamepad"></i></a>
+                <a href="profile.html" class="icon-btn" aria-label="Stats" title="Profile & Stats"><i class="fa-solid fa-chart-line"></i></a>
+                <div id="clerk-user-button">
+                    <button class="icon-btn" id="login-btn" aria-label="Profile"><i class="fa-solid fa-user"></i></button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="coach-main">
+            <div class="learn-intro">
+                <h2><i class="fa-solid fa-brain"></i> AI Coach</h2>
+                <p>Your typing is analyzed across five skills. See where you're strong, where you're weak, and exactly which exercises will move the needle.</p>
+            </div>
+
+            <div id="coach-empty" class="hidden coach-empty">
+                <p>Take the skill assessment so the coach can measure your baseline across speed, accuracy, numbers, punctuation and symbols.</p>
+                <a class="hero-cta" href="index.html?assess=1"><i class="fa-solid fa-flask"></i> Take the assessment test</a>
+            </div>
+
+            <div id="coach-report" class="hidden">
+                <div class="coach-toolbar">
+                    <p class="coach-progress" id="coach-progress"></p>
+                    <a id="assess-btn" class="assess-btn" href="index.html?assess=1"><i class="fa-solid fa-flask"></i> Take the assessment test</a>
+                </div>
+                <div class="coach-grid">
+                    <div class="coach-card radar-card">
+                        <canvas id="skillRadar"></canvas>
+                    </div>
+                    <div class="coach-card score-card">
+                        <div class="coach-iq-label">typing score</div>
+                        <div class="coach-iq" id="coach-iq">0</div>
+                        <p class="coach-summary" id="coach-summary"></p>
+                        <div class="skill-breakdown" id="coach-breakdown"></div>
+                    </div>
+                </div>
+
+                <div class="coach-card skill-keys-card hidden" id="coach-weak-keys">
+                    <h3 class="learn-block-title"><i class="fa-solid fa-keyboard"></i> Weakest keys</h3>
+                    <p class="learn-block-sub">From your cumulative keystroke history across all exercises.</p>
+                    <ul class="skill-key-list" id="coach-weak-keys-list"></ul>
+                    <a class="path-profile-link" href="profile.html">Full analysis on Profile <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+
+                <div class="coach-recs-block">
+                    <h3 class="learn-block-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Recommended exercises</h3>
+                    <p class="learn-block-sub">Personalized picks that target your weakest skills first.</p>
+                    <p id="coach-recs-empty" class="hidden coach-allgood">Great work — no major weaknesses detected. Keep practicing to push every skill higher!</p>
+                    <div class="rec-grid" id="coach-recs"></div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="index.html"><i class="fa-solid fa-keyboard"></i> practice</a>
+                <a href="learn.html"><i class="fa-solid fa-graduation-cap"></i> learn</a>
+            </div>
+            <div class="theme-info">
+                <span><i class="fa-solid fa-brain"></i> ai coach</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="lessons.js"></script>
+    <script src="analytics.js"></script>
+    <script src="analysis.js"></script>
+    <script src="coach.js"></script>
+</body>
+</html>

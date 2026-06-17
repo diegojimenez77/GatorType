@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatorType | Learn</title>
+    <meta name="description" content="Structured touch typing lessons, from total beginner to advanced.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <a href="index.html" class="logo back-link">
+                <span class="logo-img" role="img" aria-label="GatorType logo"></span>
+                <h1>GatorType</h1>
+            </a>
+            <nav>
+                <a href="index.html" class="icon-btn" aria-label="Practice" title="Practice"><i class="fa-solid fa-keyboard"></i></a>
+                <a href="learn.html" class="icon-btn active" aria-label="Learn" title="Learn"><i class="fa-solid fa-graduation-cap"></i></a>
+                <a href="coach.html" class="icon-btn" aria-label="AI Coach" title="AI Coach"><i class="fa-solid fa-brain"></i></a>
+                <a href="games.html" class="icon-btn" aria-label="Games" title="Typing Games"><i class="fa-solid fa-gamepad"></i></a>
+                <a href="profile.html" class="icon-btn" aria-label="Stats" title="Profile & Stats"><i class="fa-solid fa-chart-line"></i></a>
+                <div id="clerk-user-button">
+                    <button class="icon-btn" id="login-btn" aria-label="Profile"><i class="fa-solid fa-user"></i></button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="learn-main">
+            <div class="learn-intro">
+                <h2><i class="fa-solid fa-route"></i> Learn to type</h2>
+                <p>Follow the guided path from your first home-row keys to Elite speed. Earn bronze, silver, and gold badges on every lesson — unlock the next step at 90% accuracy or higher.</p>
+            </div>
+            <div id="learn-content"></div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="index.html"><i class="fa-solid fa-keyboard"></i> practice</a>
+                <a href="profile.html"><i class="fa-solid fa-chart-line"></i> stats</a>
+            </div>
+            <div class="theme-info">
+                <span><i class="fa-solid fa-graduation-cap"></i> learn</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="lessons.js"></script>
+    <script src="path.js"></script>
+    <script src="learn.js"></script>
+</body>
+</html>

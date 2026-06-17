@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatorType | Touch Typing</title>
+    <meta name="description" content="A minimalist, modern touch typing app to improve your speed and accuracy.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <div class="logo">
+                <span class="logo-img" role="img" aria-label="GatorType logo"></span>
+                <h1>GatorType</h1>
+            </div>
+            <nav>
+                <a href="learn.html" class="icon-btn" aria-label="Learn" title="Learn"><i class="fa-solid fa-graduation-cap"></i></a>
+                <a href="coach.html" class="icon-btn" aria-label="AI Coach" title="AI Coach"><i class="fa-solid fa-brain"></i></a>
+                <a href="games.html" class="icon-btn" aria-label="Games" title="Typing Games"><i class="fa-solid fa-gamepad"></i></a>
+                <a href="profile.html" class="icon-btn" aria-label="Stats" title="Profile & Stats"><i class="fa-solid fa-chart-line"></i></a>
+                <div class="settings-wrapper">
+                    <button class="icon-btn" id="settings-btn" aria-label="Settings" title="Settings" aria-expanded="false"><i class="fa-solid fa-gear"></i></button>
+                    <div class="settings-panel hidden" id="settings-panel">
+                        <div class="settings-section">
+                            <div class="settings-title">difficulty</div>
+                            <div class="settings-options" id="difficulty-options">
+                                <button class="config-btn active" data-difficulty="easy">easy</button>
+                                <button class="config-btn" data-difficulty="medium">medium</button>
+                                <button class="config-btn" data-difficulty="hard">hard</button>
+                                <button class="config-btn" data-difficulty="super">code</button>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-title">theme</div>
+                            <div class="settings-options" id="theme-options">
+                                <button class="config-btn active" data-theme="midnight">midnight</button>
+                                <button class="config-btn" data-theme="serika">serika</button>
+                                <button class="config-btn" data-theme="dracula">dracula</button>
+                                <button class="config-btn" data-theme="light">light</button>
+                                <button class="config-btn" data-theme="nord">nord</button>
+                                <button class="config-btn" data-theme="gruvbox">gruvbox</button>
+                                <button class="config-btn" data-theme="solarized">solarized</button>
+                                <button class="config-btn" data-theme="monokai">monokai</button>
+                                <button class="config-btn" data-theme="rose">rosé pine</button>
+                                <button class="config-btn" data-theme="ocean">ocean</button>
+                                <button class="config-btn" data-theme="matrix">matrix</button>
+                                <button class="config-btn" data-theme="sunset">sunset</button>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-title">keycap sound</div>
+                            <div class="settings-options" id="sound-options">
+                                <button class="config-btn active" data-sound="off">off</button>
+                                <button class="config-btn" data-sound="typewriter">typewriter</button>
+                                <button class="config-btn" data-sound="clicky">clicky</button>
+                                <button class="config-btn" data-sound="tactile">tactile</button>
+                                <button class="config-btn" data-sound="creamy">creamy</button>
+                                <button class="config-btn" data-sound="pop">pop</button>
+                                <button class="config-btn" data-sound="soft">soft</button>
+                                <button class="config-btn" data-sound="thock">thock</button>
+                                <button class="config-btn" data-sound="mechanical">mechanical</button>
+                                <button class="config-btn" data-sound="marble">marble</button>
+                                <button class="config-btn" data-sound="laser">laser</button>
+                                <button class="config-btn" data-sound="bubble">bubble</button>
+                                <button class="config-btn" data-sound="piano">piano</button>
+                                <button class="config-btn" data-sound="typebar">typebar</button>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-title">language</div>
+                            <div class="settings-options" id="language-options">
+                                <button class="config-btn active" data-language="english">english</button>
+                                <button class="config-btn" data-language="spanish">español</button>
+                                <button class="config-btn" data-language="italian">italiano</button>
+                                <button class="config-btn" data-language="french">français</button>
+                            </div>
+                        </div>
+                        <div class="settings-section">
+                            <div class="settings-title">visual aids</div>
+                            <div class="aid-control">
+                                <label class="aid-row" for="aid-color-toggle">
+                                    <span>color coding</span>
+                                    <input type="checkbox" id="aid-color-toggle" class="aid-toggle" checked>
+                                    <span class="aid-switch" aria-hidden="true"></span>
+                                </label>
+                            </div>
+                            <div class="aid-control">
+                                <label class="aid-row" for="aid-keyboard-toggle">
+                                    <span>keyboard</span>
+                                    <input type="checkbox" id="aid-keyboard-toggle" class="aid-toggle" checked>
+                                    <span class="aid-switch" aria-hidden="true"></span>
+                                </label>
+                                <div class="aid-slider-row">
+                                    <span class="aid-sign" aria-hidden="true">&minus;</span>
+                                    <input type="range" min="10" max="100" value="50" step="5" id="aid-keyboard-opacity" class="aid-slider" aria-label="Keyboard transparency">
+                                    <span class="aid-sign" aria-hidden="true">+</span>
+                                </div>
+                            </div>
+                            <div class="aid-control">
+                                <label class="aid-row" for="aid-fingers-toggle">
+                                    <span>fingers</span>
+                                    <input type="checkbox" id="aid-fingers-toggle" class="aid-toggle" checked>
+                                    <span class="aid-switch" aria-hidden="true"></span>
+                                </label>
+                                <div class="aid-slider-row">
+                                    <span class="aid-sign" aria-hidden="true">&minus;</span>
+                                    <input type="range" min="10" max="100" value="100" step="5" id="aid-fingers-opacity" class="aid-slider" aria-label="Fingers transparency">
+                                    <span class="aid-sign" aria-hidden="true">+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="clerk-user-button">
+                    <button class="icon-btn" id="login-btn" aria-label="Profile"><i class="fa-solid fa-user"></i></button>
+                </div>
+            </nav>
+        </header>
+
+        <main>
+            <div class="lesson-banner hidden" id="lesson-banner">
+                <div class="lesson-banner-info">
+                    <span class="lesson-level" id="lesson-level"></span>
+                    <span class="lesson-name" id="lesson-name"></span>
+                </div>
+                <button class="lesson-exit-btn" id="lesson-exit-btn" title="Exit lesson"><i class="fa-solid fa-xmark"></i> exit lesson</button>
+            </div>
+            <div class="test-config">
+                <div class="mode-toggles">
+                    <button class="config-btn active" data-mode="time"><i class="fa-solid fa-clock"></i> time</button>
+                    <button class="config-btn" data-mode="words"><i class="fa-solid fa-font"></i> words</button>
+                </div>
+                <div class="divider"></div>
+                <div class="time-options" id="time-options">
+                    <button class="config-btn active" data-time="30">30</button>
+                    <button class="config-btn" data-time="60">60</button>
+                    <button class="config-btn" data-time="90">90</button>
+                    <button class="config-btn" data-time="120">120</button>
+                </div>
+                <div class="word-options hidden" id="word-options">
+                    <button class="config-btn" data-words="10">10</button>
+                    <button class="config-btn active" data-words="25">25</button>
+                    <button class="config-btn" data-words="50">50</button>
+                    <button class="config-btn" data-words="100">100</button>
+                </div>
+            </div>
+
+            <div class="typing-container">
+                <div class="stats-bar hidden" id="live-stats">
+                    <div class="time" id="timer">30</div>
+                </div>
+                <div class="words-wrapper" id="words-wrapper">
+                    <!-- Words injected here via JS -->
+                    <div class="caret" id="caret"></div>
+                </div>
+                <button class="restart-btn" id="restart-btn" aria-label="Restart Test" title="Restart Test (Tab + Enter)">
+                    <i class="fa-solid fa-rotate-right"></i>
+                </button>
+                <input type="text" id="hidden-input" class="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" autofocus>
+                
+                <!-- On-screen keyboard guide (next key highlighted, color-coded by finger) -->
+                <div class="key-board" id="key-board" aria-hidden="true"></div>
+
+                <!-- Visual Aid -->
+                <div class="visual-aid" id="visual-aid">
+                    <div class="hand left-hand">
+                        <div class="finger pinky" id="left-pinky"></div>
+                        <div class="finger ring" id="left-ring"></div>
+                        <div class="finger middle" id="left-middle"></div>
+                        <div class="finger index" id="left-index"></div>
+                        <div class="finger thumb" id="left-thumb"></div>
+                    </div>
+                    <div class="hand right-hand">
+                        <div class="finger thumb" id="right-thumb"></div>
+                        <div class="finger index" id="right-index"></div>
+                        <div class="finger middle" id="right-middle"></div>
+                        <div class="finger ring" id="right-ring"></div>
+                        <div class="finger pinky" id="right-pinky"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="results-container hidden" id="results-container">
+                <div class="result-box wpm-box">
+                    <div class="result-title">wpm</div>
+                    <div class="result-value" id="result-wpm">0</div>
+                </div>
+                <div class="result-box acc-box">
+                    <div class="result-title">acc</div>
+                    <div class="result-value" id="result-acc">0%</div>
+                </div>
+                <div class="stats-breakdown">
+                    <div class="stat-item">
+                        <span class="stat-label">test type</span>
+                        <span class="stat-value" id="stat-type">time 30s</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">characters</span>
+                        <span class="stat-value" id="stat-chars">0/0/0/0</span>
+                        <div class="stat-subtext">correct/incorrect/extra/missed</div>
+                    </div>
+                </div>
+                <div class="path-result hidden" id="path-result"></div>
+                <div class="results-actions">
+                    <button class="next-lesson-btn" id="next-lesson-btn">
+                        <span>next lesson</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="#"><i class="fa-solid fa-envelope"></i> contact</a>
+                <a href="#"><i class="fa-solid fa-code"></i> source</a>
+            </div>
+            <div class="theme-info">
+                <span><i class="fa-solid fa-palette"></i> theme: <span id="theme-label">midnight</span></span>
+            </div>
+        </footer>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="lessons.js"></script>
+    <script src="path.js"></script>
+    <script src="analytics.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

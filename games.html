@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatorType | Typing Games</title>
+    <meta name="description" content="Arcade-style typing games to practice your speed and accuracy while having fun.">
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div id="app">
+        <header>
+            <a href="index.html" class="logo back-link">
+                <span class="logo-img" role="img" aria-label="GatorType logo"></span>
+                <h1>GatorType</h1>
+            </a>
+            <nav>
+                <a href="index.html" class="icon-btn" aria-label="Practice" title="Practice"><i class="fa-solid fa-keyboard"></i></a>
+                <a href="learn.html" class="icon-btn" aria-label="Learn" title="Learn"><i class="fa-solid fa-graduation-cap"></i></a>
+                <a href="coach.html" class="icon-btn" aria-label="AI Coach" title="AI Coach"><i class="fa-solid fa-brain"></i></a>
+                <a href="games.html" class="icon-btn active" aria-label="Games" title="Typing Games"><i class="fa-solid fa-gamepad"></i></a>
+                <a href="profile.html" class="icon-btn" aria-label="Stats" title="Profile & Stats"><i class="fa-solid fa-chart-line"></i></a>
+                <div id="clerk-user-button">
+                    <button class="icon-btn" id="login-btn" aria-label="Profile"><i class="fa-solid fa-user"></i></button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="games-main">
+            <div class="learn-intro">
+                <h2><i class="fa-solid fa-gamepad"></i> Typing Games</h2>
+                <p>Arcade-style challenges that turn practice into play. Type fast, stay sharp, and beat your high score.</p>
+            </div>
+
+            <!-- Game hub -->
+            <div class="game-hub" id="game-hub">
+                <div class="game-grid">
+                    <button class="game-card" data-game="falling">
+                        <div class="game-card-icon"><i class="fa-solid fa-meteor"></i></div>
+                        <div class="game-card-title">Word Meteors</div>
+                        <div class="game-card-desc">Words rain from the sky and fall faster over time. Type them before they land &mdash; survive as long as you can.</div>
+                        <div class="game-card-best" id="falling-best-label">Best: 0</div>
+                        <span class="game-card-play"><i class="fa-solid fa-play"></i> Play</span>
+                    </button>
+
+                    <button class="game-card" data-game="boss">
+                        <div class="game-card-icon"><i class="fa-solid fa-dragon"></i></div>
+                        <div class="game-card-title">Boss Battle</div>
+                        <div class="game-card-desc">Type attack combos to defeat five typing bosses. Beat the timer before they strike back.</div>
+                        <div class="game-card-best" id="boss-best-label">Best: 0</div>
+                        <span class="game-card-play"><i class="fa-solid fa-play"></i> Play</span>
+                    </button>
+
+                    <button class="game-card" data-game="sprint">
+                        <div class="game-card-icon"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="game-card-title">Speed Sprint</div>
+                        <div class="game-card-desc">Race the clock through five escalating word sprints. Clear every round before time runs out.</div>
+                        <div class="game-card-best" id="sprint-best-label">Best: 0</div>
+                        <span class="game-card-play"><i class="fa-solid fa-play"></i> Play</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Falling words game -->
+            <div class="game-stage hidden" id="falling-stage">
+                <div class="game-hud">
+                    <button class="game-back-btn" id="game-back-btn" title="Back to games"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div class="hud-item"><span class="hud-label">score</span><span class="hud-value" id="hud-score">0</span></div>
+                    <div class="hud-item"><span class="hud-label">level</span><span class="hud-value" id="hud-level">1</span></div>
+                    <div class="hud-item"><span class="hud-label">wpm</span><span class="hud-value" id="hud-wpm">0</span></div>
+                    <div class="hud-item lives"><span class="hud-label">lives</span><span class="hud-value" id="hud-lives"></span></div>
+                </div>
+
+                <div class="game-field" id="game-field">
+                    <!-- Falling words injected here -->
+
+                    <div class="game-overlay" id="game-start">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-meteor"></i> Word Meteors</h3>
+                            <p>Type each falling word before it reaches the ground. The longer you last, the faster they fall.</p>
+                            <div class="game-diff" id="game-diff">
+                                <span class="game-diff-label">difficulty</span>
+                                <div class="game-diff-btns">
+                                    <button class="config-btn active" data-diff="easy">easy</button>
+                                    <button class="config-btn" data-diff="medium">medium</button>
+                                    <button class="config-btn" data-diff="hard">hard</button>
+                                </div>
+                            </div>
+                            <button class="game-start-btn" id="game-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                            <p class="game-hint">Tip: just start typing a word's first letter to lock onto it.</p>
+                        </div>
+                    </div>
+
+                    <div class="game-overlay hidden" id="game-over">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-skull"></i> Game Over</h3>
+                            <div class="game-over-stats">
+                                <div class="gos-item"><span class="gos-value" id="over-score">0</span><span class="gos-label">score</span></div>
+                                <div class="gos-item"><span class="gos-value" id="over-words">0</span><span class="gos-label">words</span></div>
+                                <div class="gos-item"><span class="gos-value" id="over-wpm">0</span><span class="gos-label">wpm</span></div>
+                                <div class="gos-item"><span class="gos-value" id="over-acc">0%</span><span class="gos-label">accuracy</span></div>
+                            </div>
+                            <p class="game-best" id="over-best"></p>
+                            <button class="game-start-btn" id="game-restart-btn"><i class="fa-solid fa-rotate-right"></i> Play again</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="game-typed-bar">
+                    <span id="game-typed"></span>
+                </div>
+            </div>
+
+            <!-- Boss Battle -->
+            <div class="game-stage hidden" id="boss-stage">
+                <div class="game-hud">
+                    <button class="game-back-btn" id="boss-back-btn" title="Back to games"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div class="hud-item"><span class="hud-label">score</span><span class="hud-value" id="boss-hud-score">0</span></div>
+                    <div class="hud-item"><span class="hud-label">boss</span><span class="hud-value" id="boss-hud-num">1 / 5</span></div>
+                    <div class="hud-item"><span class="hud-label">combo</span><span class="hud-value" id="boss-hud-combo">0</span></div>
+                </div>
+
+                <div class="game-field boss-field" id="boss-arena">
+                    <div class="boss-hud-top">
+                        <div class="boss-name-row">
+                            <span class="boss-name" id="boss-name">Typo Troll</span>
+                            <span class="boss-hp-text" id="boss-hp-text">100 / 100</span>
+                        </div>
+                        <div class="boss-bar boss-bar-enemy"><div class="boss-bar-fill boss-bar-enemy-fill" id="boss-hp-fill"></div></div>
+                    </div>
+
+                    <div class="boss-center">
+                        <div class="boss-sprite-wrap">
+                            <i class="boss-sprite fa-solid fa-hammer" id="boss-icon"></i>
+                        </div>
+                        <div class="boss-attack-timer"><div class="boss-timer-fill" id="boss-timer-fill"></div></div>
+                        <div class="boss-phrase" id="boss-phrase"></div>
+                        <p class="boss-attack-hint">Type the phrase before the timer runs out</p>
+                    </div>
+
+                    <div class="boss-hud-bottom">
+                        <div class="boss-name-row">
+                            <span class="boss-player-label"><i class="fa-solid fa-user"></i> You</span>
+                            <span class="boss-hp-text" id="player-hp-text">100 / 100</span>
+                        </div>
+                        <div class="boss-bar boss-bar-player"><div class="boss-bar-fill boss-bar-player-fill" id="player-hp-fill"></div></div>
+                    </div>
+
+                    <div class="game-overlay" id="boss-start">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-dragon"></i> Boss Battle</h3>
+                            <p>Defeat five typing bosses by completing attack phrases. Too slow or too many typos and they'll hit back.</p>
+                            <div class="game-diff" id="boss-diff">
+                                <span class="game-diff-label">difficulty</span>
+                                <div class="game-diff-btns">
+                                    <button class="config-btn active" data-diff="easy">easy</button>
+                                    <button class="config-btn" data-diff="medium">medium</button>
+                                    <button class="config-btn" data-diff="hard">hard</button>
+                                </div>
+                            </div>
+                            <button class="game-start-btn" id="boss-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                            <p class="game-hint">Bosses: Troll → Wyvern → Bandit → Phantom → Golem</p>
+                        </div>
+                    </div>
+
+                    <div class="game-overlay hidden" id="boss-over">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-skull"></i> Defeated</h3>
+                            <div class="game-over-stats">
+                                <div class="gos-item"><span class="gos-value" id="boss-over-score">0</span><span class="gos-label">score</span></div>
+                                <div class="gos-item"><span class="gos-value" id="boss-over-defeated">0</span><span class="gos-label">bosses</span></div>
+                                <div class="gos-item"><span class="gos-value" id="boss-over-wpm">0</span><span class="gos-label">wpm</span></div>
+                                <div class="gos-item"><span class="gos-value" id="boss-over-acc">0%</span><span class="gos-label">accuracy</span></div>
+                            </div>
+                            <p class="game-best" id="boss-over-best"></p>
+                            <button class="game-start-btn" id="boss-restart-btn"><i class="fa-solid fa-rotate-right"></i> Try again</button>
+                        </div>
+                    </div>
+
+                    <div class="game-overlay hidden" id="boss-win">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-crown"></i> Victory!</h3>
+                            <p>You defeated every boss. The realm of typing is safe — for now.</p>
+                            <div class="game-over-stats boss-win-stats">
+                                <div class="gos-item"><span class="gos-value" id="boss-win-score">0</span><span class="gos-label">score</span></div>
+                                <div class="gos-item"><span class="gos-value" id="boss-win-wpm">0</span><span class="gos-label">wpm</span></div>
+                                <div class="gos-item"><span class="gos-value" id="boss-win-acc">0%</span><span class="gos-label">accuracy</span></div>
+                            </div>
+                            <button class="game-start-btn" id="boss-win-restart-btn"><i class="fa-solid fa-rotate-right"></i> Play again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speed Sprint -->
+            <div class="game-stage hidden" id="sprint-stage">
+                <div class="game-hud">
+                    <button class="game-back-btn" id="sprint-back-btn" title="Back to games"><i class="fa-solid fa-arrow-left"></i></button>
+                    <div class="hud-item"><span class="hud-label">score</span><span class="hud-value" id="sprint-hud-score">0</span></div>
+                    <div class="hud-item"><span class="hud-label">sprint</span><span class="hud-value" id="sprint-hud-round">1 / 5</span></div>
+                    <div class="hud-item"><span class="hud-label">words</span><span class="hud-value" id="sprint-hud-progress">0 / 8</span></div>
+                    <div class="hud-item"><span class="hud-label">wpm</span><span class="hud-value" id="sprint-hud-wpm">0</span></div>
+                </div>
+
+                <div class="game-field sprint-field" id="sprint-field">
+                    <div class="sprint-top">
+                        <span class="sprint-round-label" id="sprint-round-label">Warm Up</span>
+                        <span class="sprint-timer-text" id="sprint-timer-text">22.0s</span>
+                    </div>
+                    <div class="sprint-timer-bar"><div class="sprint-timer-fill" id="sprint-timer-fill"></div></div>
+                    <div class="sprint-dots" id="sprint-dots"></div>
+
+                    <div class="sprint-word-wrap">
+                        <div class="sprint-word" id="sprint-word"></div>
+                        <div class="sprint-next" id="sprint-next-word"></div>
+                    </div>
+
+                    <p class="sprint-hint">Type each word — auto-advances when complete. Space also works.</p>
+
+                    <div class="game-overlay" id="sprint-start">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-bolt"></i> Speed Sprint</h3>
+                            <p>Clear five timed word sprints back-to-back. Each round adds more words and tighter limits.</p>
+                            <div class="game-diff" id="sprint-diff">
+                                <span class="game-diff-label">difficulty</span>
+                                <div class="game-diff-btns">
+                                    <button class="config-btn active" data-diff="easy">easy</button>
+                                    <button class="config-btn" data-diff="medium">medium</button>
+                                    <button class="config-btn" data-diff="hard">hard</button>
+                                </div>
+                            </div>
+                            <button class="game-start-btn" id="sprint-start-btn"><i class="fa-solid fa-play"></i> Start</button>
+                            <p class="game-hint">Sprints: Warm Up → Quick Feet → Accelerate → Overdrive → Final Dash</p>
+                        </div>
+                    </div>
+
+                    <div class="game-overlay hidden" id="sprint-over">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-stopwatch"></i> Time's Up</h3>
+                            <div class="game-over-stats">
+                                <div class="gos-item"><span class="gos-value" id="sprint-over-score">0</span><span class="gos-label">score</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-over-sprints">0</span><span class="gos-label">sprints</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-over-words">0</span><span class="gos-label">words</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-over-wpm">0</span><span class="gos-label">wpm</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-over-acc">0%</span><span class="gos-label">accuracy</span></div>
+                            </div>
+                            <p class="game-best" id="sprint-over-best"></p>
+                            <button class="game-start-btn" id="sprint-restart-btn"><i class="fa-solid fa-rotate-right"></i> Try again</button>
+                        </div>
+                    </div>
+
+                    <div class="game-overlay hidden" id="sprint-win">
+                        <div class="game-overlay-inner">
+                            <h3><i class="fa-solid fa-flag-checkered"></i> Sprint Champion!</h3>
+                            <p>You cleared every sprint. Pure speed.</p>
+                            <div class="game-over-stats sprint-win-stats">
+                                <div class="gos-item"><span class="gos-value" id="sprint-win-score">0</span><span class="gos-label">score</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-win-words">0</span><span class="gos-label">words</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-win-wpm">0</span><span class="gos-label">wpm</span></div>
+                                <div class="gos-item"><span class="gos-value" id="sprint-win-acc">0%</span><span class="gos-label">accuracy</span></div>
+                            </div>
+                            <button class="game-start-btn" id="sprint-win-restart-btn"><i class="fa-solid fa-rotate-right"></i> Race again</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="footer-links">
+                <a href="index.html"><i class="fa-solid fa-keyboard"></i> practice</a>
+                <a href="learn.html"><i class="fa-solid fa-graduation-cap"></i> learn</a>
+            </div>
+            <div class="theme-info">
+                <span><i class="fa-solid fa-gamepad"></i> games</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="analytics.js"></script>
+    <script src="analysis.js"></script>
+    <script src="game.js"></script>
+    <script src="boss-battle.js"></script>
+    <script src="speed-sprint.js"></script>
+</body>
+</html>

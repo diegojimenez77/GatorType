@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GatorType | Profile & Stats</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div id="app" class="profile-app">
+        <header>
+            <a href="index.html" class="logo back-link">
+                <span class="logo-img" role="img" aria-label="GatorType logo"></span>
+                <h1>GatorType</h1>
+            </a>
+            <nav>
+                <a href="index.html" class="icon-btn" aria-label="Practice" title="Practice"><i class="fa-solid fa-keyboard"></i></a>
+                <a href="learn.html" class="icon-btn" aria-label="Learn" title="Learn"><i class="fa-solid fa-graduation-cap"></i></a>
+                <a href="coach.html" class="icon-btn" aria-label="AI Coach" title="AI Coach"><i class="fa-solid fa-brain"></i></a>
+                <a href="games.html" class="icon-btn" aria-label="Games" title="Typing Games"><i class="fa-solid fa-gamepad"></i></a>
+                <div id="clerk-user-button">
+                    <button class="icon-btn" id="login-btn" aria-label="Profile" style="display:none;"><i class="fa-solid fa-user"></i></button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="profile-main">
+            <div id="path-profile-card" class="path-profile-card hidden"></div>
+            <div id="skill-analysis-card" class="skill-analysis-card"></div>
+
+            <div id="auth-warning" class="hidden auth-warning-box">
+                <h2>Please log in to view your stats.</h2>
+                <a href="login.html" class="config-btn active" style="margin-top: 1rem; text-decoration: none;">Log In</a>
+            </div>
+
+            <div id="profile-content" class="hidden">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-title">Highest WPM</div>
+                        <div class="stat-value" id="top-wpm">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Average WPM</div>
+                        <div class="stat-value" id="avg-wpm">-</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Average Accuracy</div>
+                        <div class="stat-value" id="avg-acc">-%</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-title">Tests Completed</div>
+                        <div class="stat-value" id="total-tests">0</div>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <canvas id="wpmChart"></canvas>
+                </div>
+
+                <div class="consistency-card">
+                    <div class="consistency-head">
+                        <h3 id="consistency-count">Practice consistency</h3>
+                        <span class="consistency-sub">tests completed per day</span>
+                    </div>
+                    <div class="heatmap">
+                        <div class="hm-scroll">
+                            <div class="hm-grid-wrap">
+                                <div class="hm-months" id="hm-months"></div>
+                                <div class="hm-body">
+                                    <div class="hm-weekdays">
+                                        <span></span><span>Mon</span><span></span><span>Wed</span><span></span><span>Fri</span><span></span>
+                                    </div>
+                                    <div class="hm-grid" id="hm-grid"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hm-legend">
+                            <span>Less</span>
+                            <span class="hm-cell lvl-0"></span>
+                            <span class="hm-cell lvl-1"></span>
+                            <span class="hm-cell lvl-2"></span>
+                            <span class="hm-cell lvl-3"></span>
+                            <span class="hm-cell lvl-4"></span>
+                            <span>More</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js" crossorigin="anonymous"></script>
+    <script src="config.js"></script>
+    <script src="auth.js"></script>
+    <script src="lessons.js"></script>
+    <script src="path.js"></script>
+    <script src="analytics.js"></script>
+    <script src="analysis.js"></script>
+    <script src="profile.js"></script>
+</body>
+</html>
