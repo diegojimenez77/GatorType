@@ -24,7 +24,7 @@ function showAuthNotice(message) {
 
 // ==========================================
 // CONFIGURATION
-// Keys are loaded at runtime from config.js (gitignored) via window.APP_CONFIG.
+// Keys are loaded at runtime from config.js via window.APP_CONFIG.
 // Copy config.example.js to config.js and fill in your project values.
 // These are public client keys (publishable / anon), not secrets.
 // ==========================================
@@ -36,6 +36,24 @@ const SUPABASE_ANON_KEY = APP_CONFIG.SUPABASE_ANON_KEY || 'YOUR_SUPABASE_ANON_KE
 const CLERK_JS_VERSION = '6.17.0';
 
 let supabaseClient = null;
+
+// GitHub Pages serves project sites from /RepoName/. Clerk needs absolute app paths.
+function getAppBasePath() {
+    const segments = window.location.pathname.split('/').filter(Boolean);
+    if (segments.length === 0) return '';
+    const first = segments[0];
+    return first.endsWith('.html') ? '' : `/${first}`;
+}
+
+function appUrl(relativePath) {
+    const base = getAppBasePath();
+    const path = relativePath.startsWith('/') ? relativePath : `/${relativePath}`;
+    return `${base}${path}` || '/';
+}
+
+const SIGN_IN_URL = appUrl('login.html');
+const SIGN_UP_URL = appUrl('signup.html');
+const HOME_URL = appUrl('index.html');
 
 // Initialize the Supabase client using Clerk's native Third-Party Auth integration.
 // Supabase calls the `accessToken` callback before each request to fetch a fresh
@@ -85,6 +103,10 @@ script.addEventListener('load', async function () {
 
     try {
         await window.Clerk.load({
+            signInUrl: SIGN_IN_URL,
+            signUpUrl: SIGN_UP_URL,
+            afterSignInUrl: HOME_URL,
+            afterSignUpUrl: HOME_URL,
             appearance: {
                 variables: {
                     colorPrimary: '#e2b714',
@@ -111,7 +133,7 @@ script.addEventListener('load', async function () {
 
             // Redirect to index if on auth pages
             if (window.location.pathname.includes('login.html') || window.location.pathname.includes('signup.html')) {
-                window.location.href = 'index.html';
+                window.location.href = HOME_URL;
             }
         } else {
             // User is not logged in
@@ -119,12 +141,20 @@ script.addEventListener('load', async function () {
             const signUpDiv = document.getElementById('sign-up');
 
             if (signInDiv) {
-                window.Clerk.mountSignIn(signInDiv, { signUpUrl: 'signup.html' });
+                window.Clerk.mountSignIn(signInDiv, {
+                    signUpUrl: SIGN_UP_URL,
+                    fallbackRedirectUrl: HOME_URL,
+                    forceRedirectUrl: HOME_URL,
+                });
             } else if (signUpDiv) {
-                window.Clerk.mountSignUp(signUpDiv, { signInUrl: 'login.html' });
+                window.Clerk.mountSignUp(signUpDiv, {
+                    signInUrl: SIGN_IN_URL,
+                    fallbackRedirectUrl: HOME_URL,
+                    forceRedirectUrl: HOME_URL,
+                });
             } else if (loginBtn) {
                 loginBtn.addEventListener('click', () => {
-                    window.location.href = 'login.html';
+                    window.location.href = SIGN_IN_URL;
                 });
             }
         }
